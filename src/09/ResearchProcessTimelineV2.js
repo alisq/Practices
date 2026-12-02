@@ -20,6 +20,7 @@ const METHODS = [
   'Observation',
   'Journey Mapping',
   'Stakeholder Card Sorting',
+  'Spatial Mapping',
 ];
 
 let cardIdCounter = 0;
@@ -90,6 +91,7 @@ function ResearchProcessTimelineV2() {
   const mapRef = useRef(null);
   const dragRef = useRef(null);
   const confirmRef = useRef(null);
+  const timelineSectionRef = useRef(null);
 
   useEffect(() => {
     document.title = 'Practice 09: Research Process Timeline V2';
@@ -364,7 +366,12 @@ function ResearchProcessTimelineV2() {
             <span>Project Description</span>
             <select
               value={selectedDataset}
-              onChange={(event) => setSelectedDataset(Number(event.target.value))}
+              onChange={(event) => {
+                setSelectedDataset(Number(event.target.value));
+                setTimeout(() => {
+                  timelineSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 0);
+              }}
             >
               {datasets.map((dataset, index) => (
                 <option value={index} key={`${index}-${dataset.projectDescription}`}>
@@ -379,7 +386,7 @@ function ResearchProcessTimelineV2() {
         </div>
       </section>
 
-      <section className="timeline-v2-step is-timeline" aria-label="Step 03: Research Process Timeline">
+      <section className="timeline-v2-step is-timeline" aria-label="Step 03: Research Process Timeline" ref={timelineSectionRef}>
         <div className="timeline-v2-step-head">
           <p className="timeline-v2-step-label">
             <span className="timeline-v2-step-number">03</span>
