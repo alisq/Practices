@@ -4,6 +4,7 @@ import './TextAnalysis.css';
 import content from './content.json';
 
 const STORAGE_KEY = 'text-analysis-v1';
+const NAMES_KEY = 'text-analysis-names-v1';
 const PROGRESS_KEY = 'text-analysis-step-v1';
 
 const parts = (Array.isArray(content) ? content : [content]).map((part, index) => ({
@@ -234,6 +235,9 @@ function TermList({ entries, onChange }) {
 
 function TextAnalysis() {
   const [answers, setAnswers] = useState(loadAnswers);
+  const [names, setNames] = useState(() => {
+    try { return localStorage.getItem(NAMES_KEY) || ''; } catch { return ''; }
+  });
   const [activeStep, setActiveStep] = useState(loadStep);
   const [confirmReset, setConfirmReset] = useState(false);
   const confirmRef = useRef(null);
@@ -287,6 +291,14 @@ function TextAnalysis() {
   }, [answers]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(NAMES_KEY, names);
+    } catch {
+      // ignore
+    }
+  }, [names]);
+
+  useEffect(() => {
     if (!confirmReset) return undefined;
     const previouslyFocused = document.activeElement;
     confirmRef.current?.querySelector('button')?.focus();
@@ -309,6 +321,7 @@ function TextAnalysis() {
 
   const resetWork = () => {
     setAnswers(blankAnswers());
+    setNames('');
     setActiveStep(0);
     setConfirmReset(false);
     window.scrollTo(0, 0);
@@ -352,6 +365,31 @@ function TextAnalysis() {
       )}
 
       <p className="text-note">NOTE: PLEASE DO NOT RELY ON AI FOR THIS PROJECT. (OBVIOUSLY)</p>
+
+      <section className="text-names-section" aria-label="Question 01: Student names">
+        <div className="text-names-head">
+          <p className="text-names-label">
+            <span className="text-names-number">01</span>
+            Student names
+          </p>
+        </div>
+        <div className="text-names-body">
+          <p className="text-names-prompt" id="text-names-prompt">List out your names.</p>
+          <label className="text-names-field">
+            <span>Names</span>
+            <textarea
+              value={names}
+              placeholder="One name per line"
+              rows={3}
+              aria-labelledby="text-names-prompt"
+              onChange={(event) => setNames(event.target.value)}
+            />
+            <p className="text-names-print">
+              {names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean).join(', ')}
+            </p>
+          </label>
+        </div>
+      </section>
 
       {parts.map((part, partIndex) => (
         <section

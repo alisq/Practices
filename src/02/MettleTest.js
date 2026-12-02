@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import './MettleTest.css';
 
 const STORAGE_KEY = 'mettle-test-answers-v1';
+const NAMES_KEY = 'mettle-test-names-v1';
 const PROGRESS_KEY = 'mettle-test-progress-v1';
 const TOTAL_PARTS = 7;
 const MIN_ASSESSMENTS = 2;
@@ -338,6 +339,9 @@ const formatClock = (seconds) => {
 
 function MettleTest() {
   const [answers, setAnswers] = useState(loadAnswers);
+  const [names, setNames] = useState(() => {
+    try { return localStorage.getItem(NAMES_KEY) || ''; } catch { return ''; }
+  });
   const [unlocked, setUnlocked] = useState(() => loadUnlocked(loadAnswers()));
   const [now, setNow] = useState(() => Date.now());
   const [pendingScroll, setPendingScroll] = useState(null);
@@ -371,6 +375,14 @@ function MettleTest() {
       // The exercise still works when browser storage is unavailable.
     }
   }, [answers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NAMES_KEY, names);
+    } catch {
+      // ignore
+    }
+  }, [names]);
 
   useEffect(() => {
     try {
@@ -432,6 +444,7 @@ function MettleTest() {
   const resetWork = () => {
     startTimes.current = { 0: Date.now() };
     setNow(Date.now());
+    setNames('');
     setAnswers({
       questions: [createEntry()],
       refined: [createEntry()],
@@ -487,6 +500,36 @@ function MettleTest() {
           </div>
         </div>
       )}
+
+      <section className="mettle-section" aria-label="Question 01: Student names">
+        <div className="section-head">
+          <p className="section-label">
+            <span className="section-number">01</span>
+            Student names
+          </p>
+        </div>
+        <div className="section-body">
+          <div className="section-prompt">
+            <p className="section-instruction">List out your names.</p>
+          </div>
+          <label className="source-dump">
+            <span>Names</span>
+            <textarea
+              value={names}
+              placeholder="One name per line"
+              rows={3}
+              onChange={(event) => {
+                fitTextarea(event.currentTarget);
+                setNames(event.target.value);
+              }}
+              ref={fitTextarea}
+            />
+            <p className="print-value">
+              {names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean).join(', ')}
+            </p>
+          </label>
+        </div>
+      </section>
 
       {parts.slice(0, unlocked).map((part, index) => {
         const remaining = remainingFor(index, part.minutes);

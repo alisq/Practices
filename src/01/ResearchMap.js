@@ -71,11 +71,10 @@ function ResearchMap() {
   const [cards, setCards] = useState(() => loadCards(selectedDataset));
   const [dragging, setDragging] = useState(null);
   const [studentNames, setStudentNames] = useState(() => (
-    localStorage.getItem(STUDENT_NAMES_KEY) || 'Student names'
+    localStorage.getItem(STUDENT_NAMES_KEY) || ''
   ));
   const [confirmReset, setConfirmReset] = useState(false);
   const confirmRef = useRef(null);
-  const namesRef = useRef(null);
 
   useEffect(() => {
     document.title = 'Practice 01: Research Process Timeline';
@@ -185,8 +184,7 @@ function ResearchMap() {
       commentary: '',
       position: null,
     })));
-    setStudentNames('Student names');
-    if (namesRef.current) namesRef.current.textContent = 'Student names';
+    setStudentNames('');
     setDragging(null);
     setConfirmReset(false);
   };
@@ -239,23 +237,7 @@ function ResearchMap() {
             </select>
           </label>
         </div>
-        <div
-          className="student-names"
-          contentEditable
-          suppressContentEditableWarning
-          role="textbox"
-          aria-label="Student names"
-          ref={namesRef}
-          onInput={(event) => setStudentNames(event.currentTarget.textContent)}
-          onFocus={(event) => {
-            if (event.currentTarget.textContent === 'Student names') {
-              event.currentTarget.textContent = '';
-              setStudentNames('');
-            }
-          }}
-        >
-          {studentNames}
-        </div>
+
         <div className="header-actions">
           <button className="reset-button" type="button" onClick={() => setConfirmReset(true)}>
             Reset
@@ -286,56 +268,30 @@ function ResearchMap() {
         </div>
       )}
 
-      <h1 className="project-description">
-        {datasets[selectedDataset]?.projectDescription}
-      </h1>
-
-      <aside className="prompt-deck" aria-label="Research prompt cards">
-        <div className="card-stack">
-          {cards.filter((card) => card.position === null).map((card) => {
-            const stackIndex = cards.findIndex((item) => item.id === card.id);
-            const isDragging = dragging?.id === card.id;
-
-            return (
-              <div
-                className={`prompt-card card-${card.id + 1} ${isDragging ? 'is-dragging' : ''}`}
-                key={card.id}
-                role="group"
-                onPointerDown={(event) => startCardDrag(event, card)}
-                onPointerMove={moveCard}
-                onPointerUp={endCardDrag}
-                onPointerCancel={() => setDragging(null)}
-                style={isDragging ? {
-                  position: 'fixed',
-                  left: dragging.x,
-                  top: dragging.y,
-                  transform: 'translate(-50%, -50%) rotate(-2deg)',
-                  backgroundColor: getSpectrumColor({ y: dragging.mapY }),
-                } : {
-                  left: stackIndex * 3,
-                  top: stackIndex * 22,
-                  zIndex: 40 + stackIndex,
-                }}
-              >
-                <span className="prompt-number">{getCardNumber(card.id)}</span>
-                <strong>{card.prompt}</strong>
-                <i aria-hidden="true">↗</i>
-                <textarea
-                  ref={fitTextarea}
-                  value={card.commentary}
-                  onChange={(event) => {
-                    fitTextarea(event.currentTarget);
-                    updateCommentary(card.id, event.target.value);
-                  }}
-                  onPointerDown={(event) => event.stopPropagation()}
-                  placeholder="1–2 sentences justifying your decision"
-                  aria-label={`Commentary for: ${card.prompt}`}
-                />
-              </div>
-            );
-          })}
+      <section className="names-section" aria-label="Question 01: Student names">
+        <div className="names-section-head">
+          <p className="names-section-label">
+            <span className="names-section-number">01</span>
+            Student names
+          </p>
         </div>
-      </aside>
+        <div className="names-section-body">
+          <p className="names-section-prompt" id="names-prompt">List out your names.</p>
+          <label className="names-section-field">
+            <span>Names</span>
+            <textarea
+              value={studentNames}
+              placeholder="One name per line"
+              rows={3}
+              aria-labelledby="names-prompt"
+              onChange={(event) => setStudentNames(event.target.value)}
+            />
+            <p className="names-section-print">
+              {studentNames.split(/\r?\n/).map((n) => n.trim()).filter(Boolean).join(', ')}
+            </p>
+          </label>
+        </div>
+      </section>
 
       <div
         className={`timeline ${dragging ? 'is-targeted' : ''}`}
@@ -390,6 +346,53 @@ function ResearchMap() {
           );
         })}
       </div>
+
+      <aside className="prompt-deck" aria-label="Research prompt cards">
+        <div className="card-stack">
+          {cards.filter((card) => card.position === null).map((card) => {
+            const stackIndex = cards.findIndex((item) => item.id === card.id);
+            const isDragging = dragging?.id === card.id;
+
+            return (
+              <div
+                className={`prompt-card card-${card.id + 1} ${isDragging ? 'is-dragging' : ''}`}
+                key={card.id}
+                role="group"
+                onPointerDown={(event) => startCardDrag(event, card)}
+                onPointerMove={moveCard}
+                onPointerUp={endCardDrag}
+                onPointerCancel={() => setDragging(null)}
+                style={isDragging ? {
+                  position: 'fixed',
+                  left: dragging.x,
+                  top: dragging.y,
+                  transform: 'translate(-50%, -50%) rotate(-2deg)',
+                  backgroundColor: getSpectrumColor({ y: dragging.mapY }),
+                } : {
+                  left: stackIndex * 3,
+                  top: stackIndex * 22,
+                  zIndex: 40 + stackIndex,
+                }}
+              >
+                <span className="prompt-number">{getCardNumber(card.id)}</span>
+                <strong>{card.prompt}</strong>
+                <i aria-hidden="true">↗</i>
+                <textarea
+                  ref={fitTextarea}
+                  value={card.commentary}
+                  onChange={(event) => {
+                    fitTextarea(event.currentTarget);
+                    updateCommentary(card.id, event.target.value);
+                  }}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  placeholder="1–2 sentences justifying your decision"
+                  aria-label={`Commentary for: ${card.prompt}`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </aside>
     </main>
   );
 }

@@ -4,6 +4,7 @@ import './ArtifactAnnotation.css';
 import content from './content.json';
 
 const STORAGE_KEY = 'artifact-annotation-v2';
+const NAMES_KEY = 'artifact-annotation-names-v1';
 const IMAGE_DIR = `${process.env.PUBLIC_URL}/images/03`;
 const SHUFFLE_ON_LOAD = true;
 
@@ -475,6 +476,9 @@ function ArtifactAnnotation() {
   const [selectedId, setSelectedId] = useState(restored.selectedId);
   const [answers, setAnswers] = useState(restored.answers);
   const [activePart, setActivePart] = useState(restored.activePart);
+  const [names, setNames] = useState(() => {
+    try { return localStorage.getItem(NAMES_KEY) || ''; } catch { return ''; }
+  });
   const gridRef = useRef(null);
 
   const selected = artifacts.find((artifact) => artifact.id === selectedId) || null;
@@ -509,10 +513,19 @@ function ArtifactAnnotation() {
     }
   }, [selectedId, answers, activePart]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(NAMES_KEY, names);
+    } catch {
+      // ignore
+    }
+  }, [names]);
+
   const returnToGrid = () => {
     setSelectedId(null);
     setAnswers(emptyAnswers());
     setActivePart(0);
+    setNames('');
   };
 
   const setAnswer = (key, value) => {
@@ -539,6 +552,31 @@ function ArtifactAnnotation() {
           </button>
         </div>
       </header>
+
+      <section className="annot-names-section" aria-label="Question 01: Student names">
+        <div className="annot-names-head">
+          <p className="annot-names-label">
+            <span className="annot-names-number">01</span>
+            Student names
+          </p>
+        </div>
+        <div className="annot-names-body">
+          <p className="annot-names-prompt" id="annot-names-prompt">List out your names.</p>
+          <label className="annot-names-field">
+            <span>Names</span>
+            <textarea
+              value={names}
+              placeholder="One name per line"
+              rows={3}
+              aria-labelledby="annot-names-prompt"
+              onChange={(event) => setNames(event.target.value)}
+            />
+            <p className="annot-names-print">
+              {names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean).join(', ')}
+            </p>
+          </label>
+        </div>
+      </section>
 
       {selected ? (
         <section className="annot-analyze" aria-label={`Analysis of ${artifactLabel(selected)}`}>

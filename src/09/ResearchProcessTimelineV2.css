@@ -1,0 +1,536 @@
+.timeline-v2-shell {
+  --mark: var(--ink);
+  min-height: 100%;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.timeline-v2-topbar {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 3rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.timeline-v2-home-link {
+  color: inherit;
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.timeline-v2-topbar h1 {
+  margin: 0;
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-v2-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.timeline-v2-shell .export-pdf,
+.timeline-v2-shell .reset-button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 700 0.65rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.timeline-v2-shell .reset-button {
+  background: transparent;
+}
+
+.timeline-v2-shell .export-pdf:hover,
+.timeline-v2-shell .reset-button:hover {
+  color: #000;
+  background: var(--mark);
+}
+
+/* Confirm dialog */
+
+.timeline-v2-confirm {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.timeline-v2-confirm-panel {
+  width: min(100%, 22rem);
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.4rem 1.35rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+}
+
+.timeline-v2-confirm-panel p {
+  margin: 0;
+  font: 400 1.6rem/1.15 var(--font-serif);
+  letter-spacing: -0.03em;
+}
+
+.timeline-v2-confirm-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.timeline-v2-confirm-actions button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 700 0.65rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.timeline-v2-confirm-actions button:hover,
+.timeline-v2-confirm-actions button:focus-visible {
+  outline: none;
+  color: #000;
+  background: var(--mark);
+}
+
+/* Steps */
+
+.timeline-v2-step {
+  display: grid;
+  align-content: start;
+  gap: 2.5rem;
+  padding: 7rem 3rem 4rem;
+}
+
+.timeline-v2-step + .timeline-v2-step {
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-v2-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.timeline-v2-step-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-v2-step-number {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--ink);
+}
+
+.timeline-v2-step-body {
+  display: grid;
+  gap: 2rem;
+  width: min(100%, 42rem);
+}
+
+.timeline-v2-step-body.is-full {
+  width: 100%;
+}
+
+.timeline-v2-step-copy {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.timeline-v2-step-prompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+/* Step 01 — Names */
+
+.timeline-v2-names {
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+  font: 400 1.15rem/1.45 var(--font-serif);
+  resize: vertical;
+}
+
+.timeline-v2-names::placeholder {
+  color: var(--muted);
+}
+
+.timeline-v2-names:focus {
+  outline: none;
+  color: #000;
+  background: var(--mark);
+}
+
+.timeline-v2-names-print,
+.timeline-v2-project-print {
+  display: none;
+}
+
+/* Step 02 — Dataset picker */
+
+.timeline-v2-data-picker {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.timeline-v2-data-picker span {
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-v2-data-picker select {
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+  font: 400 1rem/1.2 var(--font-serif);
+  cursor: pointer;
+}
+
+.timeline-v2-data-picker select:focus {
+  outline: none;
+  color: #000;
+  background: var(--mark);
+}
+
+.timeline-v2-dataset-print {
+  display: none;
+}
+
+/* Step 03 — Method buttons */
+
+.timeline-v2-method-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeline-v2-method-btn {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 700 0.65rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.timeline-v2-method-btn:hover:not(:disabled) {
+  color: #000;
+  background: var(--mark);
+}
+
+.timeline-v2-method-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Step 03 — Timeline map */
+
+.timeline-v2-map {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  /* border: 1px solid var(--line); */
+}
+
+.timeline-v2-map-line {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 2px;
+  background: var(--line);
+}
+
+.timeline-v2-map-arrow {
+  position: absolute;
+  right: 0.65rem;
+  top: calc(50% - 0.5rem);
+  width: 0;
+  height: 0;
+  border-top: 0.5rem solid transparent;
+  border-bottom: 0.5rem solid transparent;
+  border-left: 0.85rem solid var(--ink);
+}
+
+.timeline-v2-map-axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0.5rem;
+  background: linear-gradient(to bottom, hsl(199 100% 50%), var(--mark));
+  border-right: 1px solid var(--ink);
+}
+
+.timeline-v2-axis-label {
+  position: absolute;
+  left: 1rem;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timeline-v2-axis-label.is-theory {
+  top: 0;
+  color: #000;
+  background: hsl(199 100% 50%);
+}
+
+.timeline-v2-axis-label.is-practice {
+  bottom: 0;
+  color: #000;
+  background: var(--mark);
+}
+
+/* Cards — dock (unplaced) */
+
+.timeline-v2-card-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cards — shared */
+
+.timeline-v2-card {
+  width: 16rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  color: #000;
+  background: hsl(129 100% 50%);
+  color-scheme: light;
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.timeline-v2-card:active {
+  cursor: grabbing;
+}
+
+.timeline-v2-card.is-dragging {
+  box-shadow: 0.5rem 0.55rem 0 rgba(0, 0, 0, 0.35);
+  cursor: grabbing;
+}
+
+.timeline-v2-card.is-placed {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.timeline-v2-card.is-placed:hover {
+  z-index: 3;
+}
+
+.timeline-v2-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.timeline-v2-card-title {
+  font: 700 0.72rem/1.15 var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.timeline-v2-card-remove {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  color: #000;
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  position:relative; 
+  top:-8px;
+}
+
+.timeline-v2-card-remove:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.timeline-v2-card-notes {
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.4rem;
+  border: 1px solid #000;
+  border-radius: 0;
+  color: #000;
+  background: rgba(255, 255, 255, 0.55);
+  font: 400 0.72rem/1.35 var(--font-sans);
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  cursor: text;
+}
+
+.timeline-v2-card-notes:focus {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.timeline-v2-card-notes::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.timeline-v2-card-notes-print {
+  display: none;
+}
+
+.timeline-v2-screenshot {
+  display: none;
+}
+
+/* Print */
+
+@media print {
+  /* Hide chrome */
+  .timeline-v2-topbar,
+  .timeline-v2-step-head,
+  .timeline-v2-step-copy,
+  .timeline-v2-step.is-names,
+  .timeline-v2-step.is-dataset,
+  .timeline-v2-method-buttons,
+  .timeline-v2-card-dock,
+  .timeline-v2-card-remove,
+  .timeline-v2-card-notes,
+  .timeline-v2-map-line,
+  .timeline-v2-map-arrow,
+  .timeline-v2-map-axis,
+  .timeline-v2-axis-label,
+  .timeline-v2-confirm {
+    display: none;
+  }
+
+  /* Names and project at top */
+  .timeline-v2-names-print {
+    display: block;
+    margin: 0 0 0.2rem;
+    font: 400 1rem/1.4 var(--font-serif);
+  }
+
+  .timeline-v2-project-print {
+    display: block;
+    margin: 0 0 1.5rem;
+    font: 400 1rem/1.4 var(--font-serif);
+  }
+
+  /* Timeline step: no padding, no border */
+  .timeline-v2-step.is-timeline {
+    padding: 0;
+    border: none;
+  }
+
+  .timeline-v2-step-body.is-full {
+    width: 100%;
+  }
+
+  /* Map becomes a grid container */
+  .timeline-v2-map {
+    position: static;
+    height: auto;
+    border: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  /* Cards: static flow, white bg, no shadow */
+  .timeline-v2-card,
+  .timeline-v2-card.is-placed {
+    position: static;
+    transform: none;
+    background: #fff !important;
+    box-shadow: none;
+    border: 1px solid #000;
+    width: auto;
+  }
+
+  /* Show notes print version */
+  .timeline-v2-card-notes-print {
+    display: block;
+    margin: 0;
+    font: 400 0.65rem/1.35 var(--font-sans);
+    color: #000;
+    white-space: pre-wrap;
+  }
+
+  /* Screenshot on a new page after the grid */
+  .timeline-v2-screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0;
+    page-break-before: always;
+    break-before: page;
+  }
+}

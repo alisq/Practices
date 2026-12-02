@@ -1,13 +1,9 @@
 .site-shell {
   position: relative;
-  height: 100%;
+  min-height: 100%;
   color: var(--ink);
   background: var(--paper);
-  background-image:
-    linear-gradient(var(--wash) 1px, transparent 1px),
-    linear-gradient(90deg, var(--wash) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .topbar {
@@ -60,24 +56,95 @@
   cursor: pointer;
 }
 
-.student-names {
-  position: absolute;
-  left: 50%;
-  min-width: 12rem;
-  padding: 0.45rem 1rem;
-  border-bottom: 1px solid var(--ink);
-  font: 700 0.72rem/1 var(--font-sans);
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
-  outline: none;
-  transform: translateX(-50%);
+.names-section {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  padding: 7rem 3rem 3rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--wash) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wash) 1px, transparent 1px);
+  background-size: 2rem 2rem;
 }
 
-.student-names:focus {
-  color: #000;
-  background: var(--focus-wash);
+.names-section-head {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
 }
+
+.names-section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.names-section-number {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--ink);
+}
+
+.names-section-body {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 42rem);
+}
+
+.names-section-prompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.names-section-field {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.names-section-field span {
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.names-section-field textarea {
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+  font: 400 1rem/1.5 var(--font-serif);
+  resize: vertical;
+}
+
+.names-section-field textarea::placeholder {
+  color: var(--muted);
+}
+
+.names-section-field textarea:focus {
+  outline: none;
+  color: #000;
+  background: var(--mark);
+}
+
+.names-section-print {
+  display: none;
+}
+
+
 
 .header-actions {
   display: flex;
@@ -408,12 +475,6 @@
     width: 8rem;
   }
 
-  .student-names {
-    position: static;
-    min-width: 9rem;
-    transform: none;
-  }
-
   .prompt-deck {
     right: 1.25rem;
     bottom: 1rem;
@@ -462,6 +523,11 @@
     -webkit-print-color-adjust: exact;
     page-break-after: avoid;
     page-break-inside: avoid;
+  }
+
+  .names-section,
+  .canvas-spacer {
+    display: none;
   }
 
   .topbar,

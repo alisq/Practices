@@ -511,7 +511,106 @@
     display: none;
   }
 
-  .annot-picker {
+.annot-names-section {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  padding: 7rem 3rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.annot-names-head {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.annot-names-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  font: 700 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.annot-names-number {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--ink);
+}
+
+.annot-names-body {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 42rem);
+}
+
+.annot-names-prompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.annot-names-field {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.annot-names-field span {
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.annot-names-field textarea {
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0.28rem 0.3rem 0 var(--ink);
+  font: 400 1rem/1.5 var(--font-serif);
+  resize: vertical;
+}
+
+.annot-names-field textarea::placeholder {
+  color: var(--muted);
+}
+
+.annot-names-field textarea:focus {
+  outline: none;
+  color: #000;
+  background: var(--mark);
+}
+
+.annot-names-print {
+  display: none;
+}
+
+@media print {
+  .annot-names-section {
+    padding: 0 0 1.5rem;
+  }
+
+  .annot-names-field textarea {
+    display: none;
+  }
+
+  .annot-names-print {
+    display: block;
+    margin: 0;
+    font: 400 1rem/1.5 var(--font-serif);
+  }
+}
+
+.annot-picker {
     padding: 0;
   }
 

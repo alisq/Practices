@@ -51,6 +51,12 @@ const practices = [
     title: 'Autosyllabus',
     description: 'Create a custom syllabus for your self-initiated skill.',
   },
+  {
+    path: '/09',
+    number: '09',
+    title: 'Research Process Timeline V2',
+    description: 'Apply methods learned throughout this semester to a theory-practice map',
+  },
 ];
 
 function Home() {
