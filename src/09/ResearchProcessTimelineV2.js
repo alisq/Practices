@@ -21,6 +21,7 @@ const METHODS = [
   'Journey Mapping',
   'Stakeholder Card Sorting',
   'Spatial Mapping',
+  'Name Your Own Method'
 ];
 
 let cardIdCounter = 0;
