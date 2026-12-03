@@ -220,6 +220,19 @@ function ResearchProcessTimelineV2() {
     setDragging(null);
   };
 
+  const exportPdf = async () => {
+    if (mapRef.current) {
+      try {
+        const canvas = await html2canvas(mapRef.current, { useCORS: true, scale: 2 });
+        setScreenshotUrl(canvas.toDataURL('image/png'));
+      } catch {
+        setScreenshotUrl(null);
+      }
+    }
+    setTimeout(()=> window.print(), 500)
+    
+  };
+
   const resetWork = () => {
     setAnswers(blankAnswers());
     setSelectedDataset(0);
@@ -273,7 +286,7 @@ function ResearchProcessTimelineV2() {
         <textarea
           className="timeline-v2-card-notes"
           value={card.notes}
-          placeholder="Describe the specific approaches, insights and output you hope to collect from this method"
+          placeholder="Describe the specific approaches, insights and output you hope to collect from this method. At least 2-3 sentences."
           aria-label={`Notes for ${card.method}`}
           rows={3}
           ref={fitTextarea}
@@ -297,21 +310,16 @@ function ResearchProcessTimelineV2() {
           <Link to="/" className="timeline-v2-home-link">Practices</Link>
           <h1>Research Process Timeline V2</h1>
         </div>
+        {selectedDataset !== null && datasets[selectedDataset] && (
+          <p className="timeline-v2-topbar-project">
+            {datasets[selectedDataset].projectDescription}
+          </p>
+        )}
         <div className="timeline-v2-actions">
           <button className="reset-button" type="button" onClick={() => setConfirmReset(true)}>
             Reset
           </button>
-          <button className="export-pdf" type="button" onClick={async () => {
-            if (mapRef.current) {
-              try {
-                const canvas = await html2canvas(mapRef.current, { useCORS: true, scale: 2 });
-                setScreenshotUrl(canvas.toDataURL('image/png'));
-              } catch {
-                setScreenshotUrl(null);
-              }
-            }
-            window.print();
-          }}>
+          <button className="export-pdf" type="button" onClick={exportPdf}>
             Export PDF
           </button>
         </div>
@@ -321,13 +329,11 @@ function ResearchProcessTimelineV2() {
         <div className="timeline-v2-step-head">
           <p className="timeline-v2-step-label">
             <span className="timeline-v2-step-number">01</span>
-            Student names
+            list out your names
           </p>
         </div>
         <div className="timeline-v2-step-body">
-          <div className="timeline-v2-step-copy">
-            <p className="timeline-v2-step-prompt" id="names-prompt">List out your names.</p>
-          </div>
+          
           <textarea
             className="timeline-v2-names"
             ref={fitTextarea}
@@ -355,15 +361,15 @@ function ResearchProcessTimelineV2() {
         <div className="timeline-v2-step-head">
           <p className="timeline-v2-step-label">
             <span className="timeline-v2-step-number">02</span>
-            Project
+            Select your project
           </p>
         </div>
         <div className="timeline-v2-step-body">
           <div className="timeline-v2-step-copy">
-            <p className="timeline-v2-step-prompt" id="dataset-prompt">Select your project.</p>
+            Remember these?
           </div>
           <label className="timeline-v2-data-picker">
-            <span>Project Description</span>
+            
             <select
               value={selectedDataset}
               onChange={(event) => {
@@ -375,7 +381,7 @@ function ResearchProcessTimelineV2() {
             >
               {datasets.map((dataset, index) => (
                 <option value={index} key={`${index}-${dataset.projectDescription}`}>
-                  {String(index + 1).padStart(2, '0')} — {dataset.projectDescription}
+                  {dataset.projectDescription}
                 </option>
               ))}
             </select>
@@ -394,6 +400,7 @@ function ResearchProcessTimelineV2() {
           </p>
         </div>
         <div className="timeline-v2-step-body is-full">
+          Select and describe AT LEAST four research prompts that you learned in this course and place them in the appropriate position on the timeline. 
           <p className="timeline-v2-names-print" aria-hidden="true">
             {answers.names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean).join(', ')}
           </p>
@@ -442,6 +449,14 @@ function ResearchProcessTimelineV2() {
               aria-hidden="true"
             />
           )}
+          <div className="timeline-v2-below-map">
+            <p>
+            Set your paper size to 11 x 17 (tabloid) landscape.
+          </p>
+            <button className="export-pdf" type="button" onClick={exportPdf}>
+              Export PDF
+            </button>
+          </div>
         </div>
       </section>
 

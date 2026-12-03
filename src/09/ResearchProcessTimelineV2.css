@@ -29,6 +29,18 @@
   text-transform: uppercase;
 }
 
+.timeline-v2-topbar-project {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 60rem;
+  margin: 0;
+  font: 400 1rem/1.2 var(--font-serif);
+  letter-spacing: -0.01em;
+  text-align: center;
+  pointer-events: none;
+}
+
 .timeline-v2-topbar h1 {
   margin: 0;
   font: 700 0.72rem/1 var(--font-sans);
@@ -245,6 +257,11 @@
   display: none;
 }
 
+.timeline-v2-below-map {
+  
+  padding-top: 1rem;
+}
+
 /* Step 03 — Method buttons */
 
 .timeline-v2-method-buttons {
@@ -453,6 +470,7 @@
 
 @media print {
   /* Hide chrome */
+  .timeline-v2-below-map,
   .timeline-v2-topbar,
   .timeline-v2-step-head,
   .timeline-v2-step-copy,
